@@ -4,7 +4,7 @@ import { ArrowRight, Check, ChevronDown, Compass, Menu, Plane, Send, Star, X } f
 const destinations = [
   { place: 'Panamá', detail: 'Canal y caribe', image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85', tag: 'Centroamérica' },
   { place: 'Colombia', detail: 'Color y montaña', image: 'https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1200&q=85', tag: 'Sudamérica' },
-  { place: 'República Dominicana', detail: 'Caribe auténtico', image: 'https://images.unsplash.com/photo-1507525429349-7b5c7f8f8f8f?auto=format&fit=crop&w=1200&q=85', tag: 'Caribe' },
+  { place: 'República Dominicana', detail: 'Caribe auténtico', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85', tag: 'Caribe' },
   { place: 'Aruba', detail: 'Isla de sol', image: 'https://images.unsplash.com/photo-1505881502353-a1986add3762?auto=format&fit=crop&w=1200&q=85', tag: 'Caribe' },
   { place: 'Curacao', detail: 'Mar turquesa', image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=85', tag: 'Caribe' },
   { place: 'Jamaica', detail: 'Ritmo y naturaleza', image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85', tag: 'Caribe' },
