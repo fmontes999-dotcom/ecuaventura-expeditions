@@ -90,6 +90,7 @@ export const strings = {
       name: 'Tu nombre',
       namePh: 'Nombre y apellido',
       email: 'Tu email',
+      emailPh: 'correo@ejemplo.com',
       travelers: 'Viajeros',
       when: '¿Cuándo?',
       message: 'Cuéntanos un poco más',
@@ -218,6 +219,7 @@ export const strings = {
       name: 'Your name',
       namePh: 'First and last name',
       email: 'Your email',
+      emailPh: 'you@example.com',
       travelers: 'Travellers',
       when: 'When?',
       message: 'Tell us a bit more',
@@ -262,7 +264,9 @@ export const strings = {
 export type Strings = (typeof strings)['es']
 
 export const detectLang = (): Lang => {
-  const saved = localStorage.getItem('lang')
-  if (saved === 'es' || saved === 'en') return saved
+  try {
+    const saved = localStorage.getItem('lang')
+    if (saved === 'es' || saved === 'en') return saved
+  } catch { /* storage unavailable (e.g. private mode) */ }
   return navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'es'
 }

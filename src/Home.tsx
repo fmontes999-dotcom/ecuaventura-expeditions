@@ -215,7 +215,7 @@ export default function Home() {
             </label>
             <div className="form-row">
               <label>{t.contact.name}<input name="name" type="text" placeholder={t.contact.namePh} autoComplete="name" required /></label>
-              <label>{t.contact.email}<input name="email" type="email" placeholder="correo@ejemplo.com" autoComplete="email" required /></label>
+              <label>{t.contact.email}<input name="email" type="email" placeholder={t.contact.emailPh} autoComplete="email" required /></label>
             </div>
             <div className="form-row">
               <label>{t.contact.travelers}<input name="travelers" type="number" min={1} max={99} placeholder="2" inputMode="numeric" /></label>

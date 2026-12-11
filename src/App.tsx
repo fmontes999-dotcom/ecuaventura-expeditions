@@ -42,7 +42,7 @@ function App() {
   }, [])
 
   const setLang = useCallback((next: Lang) => {
-    localStorage.setItem('lang', next)
+    try { localStorage.setItem('lang', next) } catch { /* ignore */ }
     setLangState(next)
     track('language_change', { language: next })
   }, [])
