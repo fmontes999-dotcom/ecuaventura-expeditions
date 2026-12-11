@@ -4,16 +4,23 @@ import { cardImage, destinations, regionNames, type RegionKey } from './data/des
 import { CUSTOM_TRIP, EMAIL, FOUNDED, Link, WHATSAPP_DISPLAY, WhatsAppLink, hideBrokenImage, useReveal, useSite, whatsappLink } from './shared'
 import { track } from './analytics'
 
-type Partner = { name: string; logo?: string; initials?: string; url?: string }
+// `wordmark`: the logo already contains the company name, so it is shown on its own.
+type Partner = { name: string; logo?: string; initials?: string; url?: string; wordmark?: boolean; tall?: boolean }
 const partners: Partner[] = [
   { name: 'Only Aligners', logo: '/partners/only-aligners.png', url: 'https://only-aligners.onrender.com/' },
   { name: 'JP Solutions', initials: 'JP', url: 'https://jp-solutions.onrender.com/' },
+  { name: 'Ximena Casalilla', logo: '/partners/ximena-casalilla.png', wordmark: true, tall: true },
+  { name: 'ESPE Innovativa', logo: '/partners/espe-innovativa.png', wordmark: true },
+  { name: 'Consorcio SEVIDU', logo: '/partners/consorcio-sevidu.png', wordmark: true },
+  { name: 'Great Corporation', logo: '/partners/great-corporation.png', wordmark: true },
 ]
 // Repeat the list so the moving strip is always wider than the screen.
 const partnerStrip = Array.from({ length: Math.max(2, Math.ceil(8 / partners.length)) }, () => partners).flat()
 
 function PartnerItem({ partner, hidden }: { partner: Partner; hidden: boolean }) {
-  const content = (
+  const content = partner.wordmark ? (
+    <img className={`partner-wordmark${partner.tall ? ' tall' : ''}`} src={partner.logo} alt={hidden ? '' : partner.name} loading="lazy" />
+  ) : (
     <>
       {partner.logo
         ? <img src={partner.logo} alt="" width={64} height={64} loading="lazy" />
