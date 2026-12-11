@@ -6,7 +6,7 @@ import { track } from './analytics'
 
 type Partner = { name: string; logo?: string; initials?: string; url?: string }
 const partners: Partner[] = [
-  { name: 'Only Aligners', logo: '/partners/only-aligners.png', url: 'https://www.instagram.com/alineadoresonly/' },
+  { name: 'Only Aligners', logo: '/partners/only-aligners.png', url: 'https://only-aligners.onrender.com/' },
   { name: 'JP Solutions', initials: 'JP', url: 'https://jp-solutions.onrender.com/' },
 ]
 // Repeat the list so the moving strip is always wider than the screen.
