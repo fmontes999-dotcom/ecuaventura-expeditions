@@ -64,6 +64,10 @@ export const strings = {
       body: 'Creemos en viajar despacio, elegir lo auténtico y dejar cada lugar un poco mejor de como lo encontramos.',
       items: ['Itinerarios a tu medida', 'Anfitriones que conocen el territorio', 'Viajes responsables de principio a fin'],
     },
+    partners: {
+      kicker: 'Aliados',
+      title: 'Empresas que trabajan de la mano con nosotros',
+    },
     faq: {
       kicker: 'Preguntas frecuentes',
       title1: 'Antes de',
@@ -192,6 +196,10 @@ export const strings = {
       titleEm: 'feeling more.',
       body: 'We believe in slow travel, choosing what is authentic and leaving every place a little better than we found it.',
       items: ['Tailor-made itineraries', 'Hosts who know the land', 'Responsible travel from start to finish'],
+    },
+    partners: {
+      kicker: 'Partners',
+      title: 'Companies that work hand in hand with us',
     },
     faq: {
       kicker: 'Frequently asked questions',
