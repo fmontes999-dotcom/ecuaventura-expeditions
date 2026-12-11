@@ -201,12 +201,6 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div className="shell partner-qr">
-          <a href="https://www.instagram.com/alineadoresonly/" target="_blank" rel="noreferrer" onClick={() => track('partner_click', { partner: 'Only Aligners QR' })}>
-            <img src="/partners/only-aligners-qr.png" alt={t.partners.qrAlt} width={160} height={160} loading="lazy" />
-          </a>
-          <p><strong>Only Aligners</strong>{t.partners.qrText}</p>
-        </div>
       </section>
 
       <section className="faq shell" id="preguntas">
