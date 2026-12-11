@@ -4,6 +4,28 @@ import { cardImage, destinations, regionNames, type RegionKey } from './data/des
 import { CUSTOM_TRIP, EMAIL, FOUNDED, Link, WHATSAPP_DISPLAY, WhatsAppLink, hideBrokenImage, useReveal, useSite, whatsappLink } from './shared'
 import { track } from './analytics'
 
+type Partner = { name: string; logo?: string; initials?: string; url?: string }
+const partners: Partner[] = [
+  { name: 'Only Aligners', logo: '/partners/only-aligners.png' },
+  { name: 'JP Solutions', initials: 'JP', url: 'https://jp-solutions.onrender.com/' },
+]
+// Repeat the list so the moving strip is always wider than the screen.
+const partnerStrip = Array.from({ length: Math.max(2, Math.ceil(8 / partners.length)) }, () => partners).flat()
+
+function PartnerItem({ partner, hidden }: { partner: Partner; hidden: boolean }) {
+  const content = (
+    <>
+      {partner.logo
+        ? <img src={partner.logo} alt="" width={64} height={64} loading="lazy" />
+        : <span className="partner-initials">{partner.initials}</span>}
+      <span className="partner-name">{partner.name}</span>
+    </>
+  )
+  return partner.url
+    ? <a className="partner" href={partner.url} target="_blank" rel="noreferrer" aria-hidden={hidden || undefined} tabIndex={hidden ? -1 : undefined} onClick={() => track('partner_click', { partner: partner.name })}>{content}</a>
+    : <span className="partner" aria-hidden={hidden || undefined}>{content}</span>
+}
+
 const regionKeys = Array.from(new Set(destinations.map((d) => d.region)))
 const stepIcons = [MessageCircle, Route, Sparkles]
 
@@ -154,6 +176,22 @@ export default function Home() {
             <ul className="promise-list">
               {t.promise.items.map((item) => <li key={item}><Check size={15} /> {item}</li>)}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="partners" aria-labelledby="partners-title">
+        <div className="shell partners-head">
+          <div className="section-kicker">{t.partners.kicker}</div>
+          <h2 id="partners-title">{t.partners.title}</h2>
+        </div>
+        <div className="marquee">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <div className="marquee-group" key={copy}>
+                {partnerStrip.map((p, i) => <PartnerItem key={`${copy}-${i}`} partner={p} hidden={copy === 1 || i >= partners.length} />)}
+              </div>
+            ))}
           </div>
         </div>
       </section>
