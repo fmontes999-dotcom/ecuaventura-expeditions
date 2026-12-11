@@ -6,7 +6,7 @@ import { track } from './analytics'
 
 type Partner = { name: string; logo?: string; initials?: string; url?: string }
 const partners: Partner[] = [
-  { name: 'Only Aligners', logo: '/partners/only-aligners.png' },
+  { name: 'Only Aligners', logo: '/partners/only-aligners.png', url: 'https://www.instagram.com/alineadoresonly/' },
   { name: 'JP Solutions', initials: 'JP', url: 'https://jp-solutions.onrender.com/' },
 ]
 // Repeat the list so the moving strip is always wider than the screen.
@@ -193,6 +193,12 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+        <div className="shell partner-qr">
+          <a href="https://www.instagram.com/alineadoresonly/" target="_blank" rel="noreferrer" onClick={() => track('partner_click', { partner: 'Only Aligners QR' })}>
+            <img src="/partners/only-aligners-qr.png" alt={t.partners.qrAlt} width={160} height={160} loading="lazy" />
+          </a>
+          <p><strong>Only Aligners</strong>{t.partners.qrText}</p>
         </div>
       </section>
 
