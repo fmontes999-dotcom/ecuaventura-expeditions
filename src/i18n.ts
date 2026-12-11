@@ -67,8 +67,6 @@ export const strings = {
     partners: {
       kicker: 'Aliados',
       title: 'Empresas que trabajan de la mano con nosotros',
-      qrText: 'Escanea el código y sigue a @alineadoresonly en Instagram.',
-      qrAlt: 'Código QR del Instagram de Only Aligners (@alineadoresonly)',
     },
     faq: {
       kicker: 'Preguntas frecuentes',
@@ -202,8 +200,6 @@ export const strings = {
     partners: {
       kicker: 'Partners',
       title: 'Companies that work hand in hand with us',
-      qrText: 'Scan the code to follow @alineadoresonly on Instagram.',
-      qrAlt: 'QR code for the Only Aligners Instagram (@alineadoresonly)',
     },
     faq: {
       kicker: 'Frequently asked questions',
